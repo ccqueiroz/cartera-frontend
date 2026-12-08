@@ -42,9 +42,6 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "yarn"
 
-      - name: yarn.lock Removal
-        run: rm -rf yarn.lock
-
       - name: node_modules Removal
         run: rm -rf node_modules
 
