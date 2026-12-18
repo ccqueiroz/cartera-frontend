@@ -82,6 +82,7 @@ Before writing a piece, read the SKILL.md of the skill that covers it; each SKIL
 | `fe-security-core`   | write a Server Action, the proxy, cookie handling, input or security headers | `.claude/skills/fe-security-core/SKILL.md`   |
 | `fe-state-mobx`      | add filters, modals, stores or Providers without prop drilling              | `.claude/skills/fe-state-mobx/SKILL.md`      |
 | `fe-contracts`       | write a Zod schema, a DTO or a cross-feature contract                       | `.claude/skills/fe-contracts/SKILL.md`       |
+| `emil-design-eng` | decide and review the motion and interaction polish of a screen or component; its values go into Tailwind 4, and its Motion examples add no dependency | `.claude/skills/emil-design-eng/SKILL.md` |
 
 <!-- BEGIN:nextjs-agent-rules -->
 
