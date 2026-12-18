@@ -17,6 +17,9 @@ next-env.d.ts
 # storybook
 /storybook-static
 
+# gitleaks
+/results.sarif
+
 # misc
 .DS_Store
 *.pem
