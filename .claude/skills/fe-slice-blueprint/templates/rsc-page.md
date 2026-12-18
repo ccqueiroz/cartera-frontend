@@ -1,18 +1,29 @@
-# RSC page + client island
+# Page + View (+ client island)
 
-Server fetch → props → slice Provider → island. Server data descends ≤1 level; UI state comes from the Provider.
+The page is `app/**/page.tsx`: a Server Component that only fetches and passes props. The
+`<Name>View` in `features/<slice>/ui/` draws from props, so its story needs no backend.
+Server data descends ≤1 level; UI state comes from the Provider.
 
 ```tsx
-// features/<slice>/ui/<Slice>Page.tsx   (Server Component)
-import { <slice>Factory } from '../<slice>.factory';
+// app/<route>/page.tsx   (Server Component: only fetches)
+import { <slice>Factory, <Name>View } from '@/features/<slice>';
+
+export default async function <Name>Page() {
+  const { data } = await <slice>Factory().list<Slice>UseCase.execute();   // server-only
+  return <<Name>View rows={data} />;
+}
+```
+
+```tsx
+// features/<slice>/ui/<Name>View.tsx   (Server Component: draws from props)
 import { <Slice>Provider } from './<Slice>Provider';
 import { <Slice>Table } from './<Slice>Table';
+import type { <Slice>Dto } from '../domain/<slice>.schema';
 
-export default async function <Slice>Page() {
-  const { data } = await <slice>Factory().list<Slice>UseCase.execute();   // server-only
+export function <Name>View({ rows }: { rows: <Slice>Dto[] }) {
   return (
     <<Slice>Provider>
-      <<Slice>Table rows={data} />
+      <<Slice>Table rows={rows} />
     </<Slice>Provider>
   );
 }
@@ -31,4 +42,7 @@ export const <Slice>Table = observer(function <Slice>Table({ rows }: { rows: <Sl
 });
 ```
 
-Checklist: page is RSC (no `'use client'`) · awaits factory use case · island reads store via hook, server data via props · no `fetch` in `useEffect`.
+Checklist: `page.tsx` never has `'use client'` and only fetches · the factory and the View reach
+the page through the slice `index.ts` · the View takes props and has a story per state
+(`templates/story.md`) · island reads store via hook, server data via props · no `fetch` in
+`useEffect`.
