@@ -16,4 +16,4 @@ export async function serverFetch(path: string, init?: RequestInit) {
 }
 ```
 
-> `rotateSession()` can only set cookies inside a Server Action / Route Handler / middleware (RSC can read but not set cookies). From an RSC, an expired token surfaces as 401 and rotates on the next writable-context call.
+> `rotateSession()` can only set cookies inside a Server Action / Route Handler / proxy (RSC can read but not set cookies). From an RSC, an expired token surfaces as 401 and rotates on the next writable-context call.

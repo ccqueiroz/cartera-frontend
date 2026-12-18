@@ -1,0 +1,67 @@
+name: Cartera-Frontend CI-CD
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    name: '🚀 Build & Test'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x]
+
+    steps:
+      - name: Code checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secrets in the PR (gitleaks)
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+
+      - name: Check the PR origin
+        env:
+          PR_BASE_BRANCH: ${{ github.base_ref }}
+          PR_HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          echo BASE_BRANCH: "$PR_BASE_BRANCH"
+          echo HEAD_BRANCH: "$PR_HEAD_BRANCH"
+
+          if [[ "$PR_BASE_BRANCH" == "main" && "$PR_HEAD_BRANCH" != "dev" ]]; then
+            echo "Error: a PR to main must come from dev."
+            exit 1
+          fi
+        shell: bash
+
+      - name: Node ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Audit dependencies
+        run: |
+          code=0; yarn audit || code=$?; exit $(( code & 24 ))
+        shell: bash
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Unit tests
+        run: yarn test --ci
+
+      - name: Type check
+        run: yarn typecheck
+
+      - name: Build
+        run: yarn build
+
+      - name: Storybook build
+        run: yarn build-storybook

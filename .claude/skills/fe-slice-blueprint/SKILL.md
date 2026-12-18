@@ -3,9 +3,9 @@ name: fe-slice-blueprint
 description: >
   Canonical mold for how each piece of a cartera-frontend vertical slice is born —
   factory, domain Zod schema, port/gateway, use case, Server Action, HTTP gateway
-  adapter, MobX store + Provider, RSC page, client island, public API. Use when
+  adapter, MobX store + Provider, page + View, story, client island, public API. Use when
   creating, scaffolding, stamping, or reviewing a slice/feature, use case, schema,
-  Server Action, gateway, port, store, Provider, or factory in the frontend.
+  Server Action, gateway, port, store, Provider, factory, page or story in the frontend.
   PT: "cria/monta/estampa/revisa uma slice/feature/usecase/schema/action/gateway/store/factory",
   "nova feature do front", "como nasce X no frontend". EN: "create/build/scaffold/review
   a frontend slice/use case/schema/server action/gateway/store/provider/factory".
@@ -27,12 +27,15 @@ boundaries afterward. **Read ONLY the template you need** — never load all of 
 | Server Action | `templates/server-action.md` | `'use server'`; validate → factory → use case → revalidate |
 | HTTP gateway adapter | `templates/gateway-http.md` | implements port via `server-client`; `.parse` response |
 | MobX store + Provider | `templates/store-provider.md` | per-slice store, local Provider, `observer` |
-| RSC page + island | `templates/rsc-page.md` | server fetch → props → `<Provider>` → island |
+| Page + View | `templates/rsc-page.md` | `app/**/page.tsx` only fetches → `<Name>View` with props in `ui/` |
+| Story | `templates/story.md` | one story per state, examples parsed by the schema |
 | Public API | `templates/index.md` | `index.ts` exports only the cross-feature surface |
 
 ## Order to stamp a new slice
 domain-schema → port → use-case → gateway-http → factory → server-action →
-rsc-page → store-provider (if interactive) → index. Each piece born with `*.spec.ts`.
+rsc-page → story → store-provider (if interactive) → index. Tests by discernment (`fe-tests`):
+only logic with a rule gets a unit spec, each Server Action gets one integration spec, and a
+component that only draws has no test, only its story.
 
 ## Hard rules (full list: CLAUDE.md)
 1 file = 1 export · domain pure · no singleton store · token server-only.

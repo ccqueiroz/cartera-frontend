@@ -20,4 +20,4 @@ export class Create<Slice>UseCase {
 }
 ```
 
-Checklist: class + `execute` · deps by constructor (ports, not concretes) · no Next/fetch/cookie · born with `*.spec.ts`.
+Checklist: class + `execute` · deps by constructor (ports, not concretes) · no Next/fetch/cookie · a `*.spec.ts` when it holds a rule (`fe-tests`).
