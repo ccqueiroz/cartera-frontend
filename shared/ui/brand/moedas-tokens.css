@@ -1,0 +1,25 @@
+/* Moedas (família de seis moedas). Estado: DEFINIDO pelo Caio (2026-11-17) para o material titânio e seus três hex.
+   As medidas abaixo vêm da foto, do croqui e do prompt da moeda Cartera; só a altura h do relevo é PROPOSTA.
+   Medidas em % do diâmetro da moeda, salvo a contagem de ranhuras.
+   Variável comentada = valor ainda não definido. */
+:root {
+  /* Material: titânio polido. Origem: dito pelo Caio em 2026-11-17 ("O material decidido é titânio (#bbb2aa, #7b797a, #383a3a)."). */
+  --cartera-coin-titanium-light: #bbb2aa; /* lado da luz (em cima à esquerda) */
+  --cartera-coin-titanium-mid: #7b797a; /* meio */
+  --cartera-coin-titanium-shadow: #383a3a; /* lado da sombra (embaixo à direita) */
+
+  /* Geometria da face, de fora para dentro. Origem: prompt da moeda Cartera (versão 4) e croqui. */
+  --cartera-coin-rim: 3.4; /* aro externo liso, % do diâmetro */
+  --cartera-coin-incised-line: 0.8; /* fio fino gravado: o único entalho */
+  --cartera-coin-ring: 11; /* anel da inscrição */
+  --cartera-coin-lettering-height: 6.5; /* altura das letras do anel, em relevo */
+  --cartera-coin-plateau-width: 68; /* platô central */
+  --cartera-coin-letter-c-height: 50; /* letra C da moeda Cartera */
+  --cartera-coin-thickness: 7; /* "cerca de 7" */
+  --cartera-coin-relief-height: 1.2; /* altura h do relevo do nome, "cerca de 1,2"; PROPOSTO */
+  --cartera-coin-reed-count: 120; /* ranhuras da serrilha, só na lateral; "cerca de 120"; é uma contagem, não % */
+
+  /* Relevo em dois degraus: regra de desenho, sem variável. O platô sobe h/2; o símbolo sobe mais h/2; o topo do símbolo fica na altura do topo do nome. Só o fio fino é entalho. Correção do Caio (2026-11-15). */
+  /* Pose da moeda: giro de cerca de 29° no eixo vertical e 3° no sentido horário; regra de desenho, sem variável. */
+  /* Em aberto: se a moeda Cartera fica maior que as outras. */
+}

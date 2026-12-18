@@ -1,0 +1,14 @@
+/* Cenas em vídeo. Estado: PROPOSTO, sem aprovação (2026-11-15); o vídeo base foi aprovado pelo Caio, os hex abaixo foram usados nele sem aprovação individual de cada um.
+   Variável comentada = valor ainda não definido. */
+:root {
+  /* Logo acesa em cena. Origem: medido no primeiro vídeo aos 2,5 s e usado no prompt do vídeo base. */
+  --cartera-scene-emblem-lit-body: #c2190f; /* corpo do traço de metal vermelho aceso */
+  --cartera-scene-emblem-lit-highlight: #f64730; /* reflexos ao longo das linhas */
+  --cartera-scene-emblem-lit-interior: #100b09; /* interior do quadro: preto, nunca placa vermelha cheia; nome da variável é escolha da sessão */
+
+  /* Fundo de cena. Origem: token antigo (preto da página, tema escuro); medido no vídeo base entre (4,4,3) e (6,6,4). */
+  --cartera-scene-background: #050504;
+
+  /* Luz em cena: neutra, de baixo e da esquerda; a carteira nasce quase no escuro (pedido do Caio, 2026-11-15). Sem variável: é regra de desenho. */
+  /* Vermelho em cena: só como linha nítida no próprio objeto (logo, nome, vincos); nunca luz vermelha atrás ou ao lado, névoa ou halo largo. */
+}

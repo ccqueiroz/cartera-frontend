@@ -1,0 +1,144 @@
+/* Button finishes from brand-cartera/layout/primeira-dobra-continua/previa.html (2026-11-19).
+   The preview places buttons with position:absolute; here they sit in the flow, so the
+   consumer sets height and width, as each button in the preview does. */
+
+@layer components {
+  .button-brand {
+    --rim: conic-gradient(
+      from -90deg,
+      #702124 0deg,
+      #ac393b 35deg,
+      #e55050 56deg,
+      #f48178 83deg,
+      #db5350 120deg,
+      #9d3235 153deg,
+      #711f24 188deg,
+      #913135 225deg,
+      #c05252 255deg,
+      #de7069 279deg,
+      #ad4042 313deg,
+      #702124 360deg
+    );
+    --glass: linear-gradient(
+      174deg,
+      #4e0e14 0%,
+      #38090e 17%,
+      #23070a 43%,
+      #150609 74%,
+      #280a0f 100%
+    );
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid transparent;
+    border-radius: 100px;
+    cursor: pointer;
+    color: var(--color-ink-button);
+    font: 500 14px var(--font-body);
+    isolation: isolate;
+    background:
+      var(--glass) padding-box,
+      var(--rim) border-box;
+    box-shadow:
+      inset 0 1px 3px #b5444424,
+      inset 0 -1px 3px #0a0103,
+      0 0 5px #b736361a;
+  }
+
+  .button-brand-quiet {
+    --rim: conic-gradient(
+      from -90deg,
+      #3b2b2e,
+      #74504f 38deg,
+      #98706d 63deg,
+      #bd8e85 87deg,
+      #805c5c 124deg,
+      #533c3f 159deg,
+      #352a2c 192deg,
+      #4e3b3e 223deg,
+      #755352 256deg,
+      #986d66 280deg,
+      #624544 317deg,
+      #3b2b2e
+    );
+    --glass: linear-gradient(
+      172deg,
+      #201b1c,
+      #181517 23%,
+      #0e0d0e 66%,
+      #171415
+    );
+    box-shadow:
+      inset 0 1px 3px #d7a99c14,
+      0 0 4px #60333811;
+  }
+
+  .button-brand::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+        111deg,
+        transparent 36%,
+        #ff68671f 40%,
+        #ff8c837d 46%,
+        #ffc1afdf 50%,
+        #ff8e8494 55%,
+        #de4e4e24 60%,
+        transparent 66%
+      )
+      140% 0 / 330% 100% no-repeat;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+  }
+
+  @keyframes button-brand-sweep {
+    0% {
+      background-position: 120% 0;
+      opacity: 0;
+    }
+    14% {
+      opacity: 0.86;
+    }
+    80% {
+      opacity: 0.86;
+    }
+    100% {
+      background-position: -20% 0;
+      opacity: 0;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .button-brand:hover::after {
+      animation: button-brand-sweep 1.05s var(--ease-sweep) both;
+    }
+  }
+
+  .button-brand:focus-visible {
+    outline: 2px solid var(--color-metal);
+    outline-offset: 4px;
+  }
+
+  .button-brand:active {
+    transform: scale(0.98);
+  }
+
+  .button-brand svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

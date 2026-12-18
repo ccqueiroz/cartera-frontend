@@ -1,0 +1,95 @@
+/* Interface values measured in brand-cartera/layout/primeira-dobra-continua/previa.html
+   (layout base chosen by Caio on 2026-11-19); the panel color is from brand-cartera/CLAUDE.md:36.
+   Engine colors point at the unchanged *-tokens.css copies, so re-copying the engine updates them. */
+
+@custom-variant phone-portrait (@media (max-width: 720px) and (orientation: portrait));
+
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/Inter.ttf');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Sora;
+  src: url('./fonts/Sora.ttf');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@theme {
+  --color-page: #050504;
+  --color-panel: #0d0d0d;
+  --color-ink: #f5f0e9;
+  --color-ink-body: #c9bdb7;
+  --color-ink-button: #f4ece8;
+  --color-metal: #c19b7b;
+  --color-rose: #ca777e;
+
+  --font-body: Inter, sans-serif;
+  --font-display: Sora, sans-serif;
+
+  --text-display: 61px;
+  --text-display--line-height: 58px;
+  --text-display--letter-spacing: -2.8px;
+  --text-display--font-weight: 500;
+  --text-display-compact: clamp(33px, 9.6vw, 46px);
+  --text-display-compact--line-height: 1.01;
+  --text-display-compact--letter-spacing: -1.65px;
+  --text-display-compact--font-weight: 500;
+  --text-lead: 18px;
+  --text-lead--line-height: 27px;
+  --text-lead--letter-spacing: -0.13px;
+  --text-lead-compact: clamp(14px, 3.7vw, 17px);
+  --text-lead-compact--line-height: 1.5;
+  --text-lead-compact--letter-spacing: -0.13px;
+  --text-eyebrow: 11px;
+  --text-eyebrow--letter-spacing: 1.75px;
+  --text-eyebrow--font-weight: 550;
+  --text-eyebrow-compact: 10px;
+  --text-eyebrow-compact--letter-spacing: 1.45px;
+  --text-eyebrow-compact--font-weight: 550;
+  --text-button: 14px;
+  --text-button--font-weight: 500;
+  --text-cta: 12px;
+  --text-cta--letter-spacing: 1.65px;
+  --text-cta--font-weight: 500;
+
+  --ease-sweep: cubic-bezier(0.35, 0, 0.3, 1);
+
+  --color-wallet-leather-p02: var(--cartera-wallet-leather-p02);
+  --color-wallet-leather-p10: var(--cartera-wallet-leather-p10);
+  --color-wallet-leather-p25: var(--cartera-wallet-leather-p25);
+  --color-wallet-leather-p50: var(--cartera-wallet-leather-p50);
+  --color-wallet-leather-p75: var(--cartera-wallet-leather-p75);
+  --color-wallet-leather-p90: var(--cartera-wallet-leather-p90);
+  --color-wallet-leather-p98: var(--cartera-wallet-leather-p98);
+  --color-wallet-leather-inner-p02: var(--cartera-wallet-leather-inner-p02);
+  --color-wallet-leather-inner-p10: var(--cartera-wallet-leather-inner-p10);
+  --color-wallet-leather-inner-p50: var(--cartera-wallet-leather-inner-p50);
+  --color-wallet-leather-inner-p90: var(--cartera-wallet-leather-inner-p90);
+  --color-wallet-leather-inner-p98: var(--cartera-wallet-leather-inner-p98);
+  --color-wallet-stitch-thread-top: var(--cartera-wallet-stitch-thread-top);
+  --color-wallet-stitch-thread-bottom: var(
+    --cartera-wallet-stitch-thread-bottom
+  );
+  --color-wallet-stitch-hole: var(--cartera-wallet-stitch-hole);
+  --color-wallet-rim-top: var(--cartera-wallet-rim-top);
+  --color-wallet-rim-bottom: var(--cartera-wallet-rim-bottom);
+  --color-wallet-back-leaf-edge: var(--cartera-wallet-back-leaf-edge);
+  --color-emblem-field: var(--cartera-emblem-field);
+  --color-emblem-red-shadow: var(--cartera-emblem-red-shadow);
+  --color-emblem-red-mid: var(--cartera-emblem-red-mid);
+  --color-emblem-red-highlight: var(--cartera-emblem-red-highlight);
+  --color-emblem-name-red-shadow: var(--cartera-emblem-name-red-shadow);
+  --color-emblem-name-red-mid: var(--cartera-emblem-name-red-mid);
+  --color-emblem-name-red-highlight: var(--cartera-emblem-name-red-highlight);
+  --color-scene-emblem-lit-body: var(--cartera-scene-emblem-lit-body);
+  --color-scene-emblem-lit-highlight: var(--cartera-scene-emblem-lit-highlight);
+  --color-scene-emblem-lit-interior: var(--cartera-scene-emblem-lit-interior);
+  --color-scene-background: var(--cartera-scene-background);
+  --color-coin-titanium-light: var(--cartera-coin-titanium-light);
+  --color-coin-titanium-mid: var(--cartera-coin-titanium-mid);
+  --color-coin-titanium-shadow: var(--cartera-coin-titanium-shadow);
+}

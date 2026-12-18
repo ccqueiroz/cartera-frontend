@@ -1,0 +1,54 @@
+/* Brasão e nome CARTERA na carteira. Estado: PROPOSTO, sem aprovação (2026-11-14).
+   Cor e tamanho relativo medidos no modelo estão DEFINIDOS pelo Caio (2026-11-14). Metal e rugosidade seguem propostos.
+   Valores do modelo oficial medidos em 2026-11-14 (objeto: 2918 px de largura e 2220 px de altura, caixa x 272–3190, y 70–2290). Brasão novo; nome, couro e costura iguais ao modelo anterior.
+   Vermelho só no brasão e no nome; nenhuma luz vermelha fora deles (medido: 0%, nas imagens; em cena em vídeo vale a exceção registrada em 04 CENAS).
+   Variável comentada = valor ainda não definido. */
+:root {
+  /* Posição e tamanho do brasão. */
+  /* posição: canto inferior direito (medido no modelo) */
+  --cartera-emblem-width-ratio: 0.1165; /* caixa 340 × 316 px (x 2400–2740, y 1446–1762) ÷ 2918 px de largura do objeto; medido no modelo oficial */
+  --cartera-emblem-height-ratio: 0.1083; /* 316 px ÷ 2918 px; medido no modelo oficial */
+  --cartera-emblem-center-x-ratio: 0.7875; /* centro na largura do objeto; vale só para esta vista em três quartos */
+  --cartera-emblem-center-y-ratio: 0.6910; /* centro na altura do objeto; vale só para esta vista em três quartos */
+  --cartera-emblem-corner-radius-vs-previous: 0.5; /* cantos do quadro com cerca de 50% do raio do modelo anterior; definido pelo Caio (2026-11-14); o raio em si não foi medido */
+  --cartera-emblem-field: #100b09; /* campo preto; medido no modelo oficial */
+  /* histórico (não vale mais): lado 8,75mm, raio 2,36mm e centro (95,95; 23,6)mm da lista; calculados para outro tamanho de brasão. */
+  /* raio do quadro: ver --cartera-emblem-corner-radius-ratio (vista de frente). */
+  /* histórico (não vale mais): modelo anterior: largura 0,115, altura 0,1076, campo #0c0a08, vermelhos #480707, #8e1116, #e07975, cantos bem arredondados. */
+
+  /* Vermelho do metal do brasão. Origem: medido no modelo oficial. */
+  --cartera-emblem-red-shadow: #470b09;
+  --cartera-emblem-red-mid: #911a18;
+  --cartera-emblem-red-highlight: #d46b6a;
+  /* histórico (não vale mais): lista, imagens antigas: #450305, #831517, #D45F55; campo #0D0C0C. */
+
+  /* Medidas na vista de frente oficial (2026-11-14), sem perspectiva. Para outras vistas valem estas; as de três quartos acima descrevem só aquela imagem. */
+  --cartera-emblem-front-width-ratio: 0.1169; /* sobre a largura da carteira */
+  --cartera-emblem-front-height-ratio: 0.1560; /* sobre a ALTURA da carteira */
+  --cartera-emblem-aspect-ratio: 1.064; /* largura ÷ altura do quadro */
+  --cartera-emblem-corner-radius-ratio: 0.158; /* raio sobre o lado do quadro (~55 px; três cantos entre 48 e 51 px, um mediu 68 px) */
+  --cartera-emblem-front-center-x-ratio: 0.7988;
+  --cartera-emblem-front-center-y-ratio: 0.7140;
+  --cartera-emblem-name-front-width-ratio: 0.2187;
+  --cartera-emblem-name-front-height-ratio: 0.0246;
+  --cartera-emblem-name-front-gap-ratio: 0.0150; /* vão até o brasão: 44 px */
+  /* cores do brasão e do nome na frente (só nota, não valem): brasão #470f0c, #87241f, #ca5e5c; nome #450e0c, #972924, #dd7d7a. */
+
+  /* Entalho no interior (vistas abertas): entalho cego, na cor do couro; tamanho e posição não medidos. Definido pelo Caio (2026-11-14). */
+  --cartera-emblem-inner-deboss: blind;
+
+  /* Material do metal. Origem: lista, proposto. */
+  --cartera-emblem-metalness: 1;
+  --cartera-emblem-roughness-min: 0.16;
+  --cartera-emblem-roughness-max: 0.48;
+
+  /* Nome CARTERA, embaixo do brasão. */
+  --cartera-emblem-name-width-ratio: 0.205; /* 20,5% da largura do objeto; caixa 598 × 96 px; medido no modelo */
+  --cartera-emblem-name-red-shadow: #460707; /* medido no modelo */
+  --cartera-emblem-name-red-mid: #881a1a;
+  --cartera-emblem-name-red-highlight: #e27c7a;
+  --cartera-emblem-name-gap-ratio: 0.0062; /* vão de cerca de 18 px ÷ 2918 px; calculado dos números medidos */
+  --cartera-emblem-name-height-ratio: 0.033; /* caixa de 96 px ÷ 2918 px; medido no modelo */
+  /* histórico (não vale mais): altura de letra 1,79mm da lista. */
+  /* nome gravado #C8B5A3, realce #F4E6D4 (lista, medido em imagens antigas) não é o do modelo: fora. */
+}

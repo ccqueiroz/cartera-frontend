@@ -1,0 +1,46 @@
+/* Aparência do couro e do acabamento. Estado: PROPOSTO, sem aprovação (2026-11-14).
+   Cores medidas no modelo oficial (2026-11-14), só nos pixels que não são vermelhos, por luminância:
+   cor e tamanho relativo estão DEFINIDOS pelo Caio (2026-11-14). Grão, rugosidade, brilho e metal seguem propostos.
+   Variável comentada = ainda não definida. */
+:root {
+  /* Escala de couro externo, do mais escuro ao mais claro. Origem: medido no modelo (2026-11-14). */
+  --cartera-wallet-leather-p02: #070606; /* 2% mais escuros */
+  --cartera-wallet-leather-p10: #18181a;
+  --cartera-wallet-leather-p25: #1e1e1e;
+  --cartera-wallet-leather-p50: #242325; /* mediana */
+  --cartera-wallet-leather-p75: #2b2c2a;
+  --cartera-wallet-leather-p90: #383a3a;
+  --cartera-wallet-leather-p98: #7b797a; /* 2% mais claros */
+  /* histórico (não vale mais): lista, imagens antigas: #090808, #252325, #2A292A, #3f3d3f, #201d1d. */
+
+  /* Grão. Origem: lista. */
+  --cartera-wallet-leather-grain-period: 0.44mm; /* medido */
+  /* tipo do grão: fino, baixo e linear (definido). Grão grosso craquelado é proibido. */
+
+  /* Material do couro externo. Origem: lista, proposto. FORA DE USO até haver renderização 3D (D185, material do couro fora de uso). */
+  --cartera-wallet-leather-roughness-min: 0.48;
+  --cartera-wallet-leather-roughness-max: 0.7;
+  --cartera-wallet-leather-sheen: 0.22;
+  --cartera-wallet-leather-metalness: 0;
+
+  /* Couro interno. Origem: lista, proposto. Rugosidade do couro interno: FORA DE USO até haver renderização 3D (D185, material do couro fora de uso). */
+  --cartera-wallet-leather-inner-roughness: 0.9;
+  /* Cor do couro interno: medido na vista aberta plana oficial (2026-11-14); definido pela regra do Caio de valer o medido no modelo. */
+  --cartera-wallet-leather-inner-p02: #1f1f20;
+  --cartera-wallet-leather-inner-p10: #222323;
+  --cartera-wallet-leather-inner-p50: #272827;
+  --cartera-wallet-leather-inner-p90: #2d2d2d;
+  --cartera-wallet-leather-inner-p98: #323232;
+  /* grão do couro interno: fino, como o externo (período não medido). Papel da cédula na vista plana: #81a9c1 (só nota). */
+
+  /* Costura, friso e beira. Origem: medido no modelo (2026-11-14), em faixas retas de 18 px, pixels opacos.
+     A linha é neutra (R≈G≈B): tom sobre tom. */
+  --cartera-wallet-stitch-thread-top: #373637; /* linha iluminada, costura de cima (30% mais claros da faixa) */
+  --cartera-wallet-stitch-thread-bottom: #353535; /* linha iluminada, costura de baixo */
+  --cartera-wallet-stitch-hole: #020202; /* furo/sombra entre os pontos: #030303 em cima, #010101 embaixo; valor do meio, escolha da sessão principal */
+  --cartera-wallet-rim-top: #333331; /* friso (couro entre a costura e a beira da face), mediana, em cima */
+  --cartera-wallet-rim-bottom: #222322; /* friso, mediana, embaixo; o friso muda com a luz */
+  --cartera-wallet-back-leaf-edge: #0f0e0e; /* beira da folha de trás vista por baixo, mediana */
+  /* Borda pintada (parede lateral do couro): não medida; nesta vista ela quase não aparece, só o friso. */
+  /* --cartera-wallet-edge-color: a definir; */
+}

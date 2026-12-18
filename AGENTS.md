@@ -57,6 +57,20 @@ Server state lives in Next (RSC and Server Actions, no MobX); client state lives
 - Tests by discernment: a unit test only for logic with a rule (a component that only draws has no test); an integration test runs a Server Action end to end on the server with a fake backend in the gateway, covering malformed input and a backend error once per action; e2e only for critical flows (login, money), run by Caio; a story only checks that it opens. [no sensor]
 - Code identifiers, test titles, commit messages and this file are in English; text shown to the user is in Brazilian Portuguese. [no sensor]
 
+## Brand and design system
+
+The design system is a reference, seen in Storybook under `Design system/Marca`. Its sources live outside this repo, in `cartera-workspace/brand-cartera/`: the layout base `layout/primeira-dobra-continua/previa.html` gives the interface values, and `CARTERA VISUAL ENGINE/` gives the brand objects (wallet, emblem, scenes, coins).
+
+- `shared/ui/brand/*-tokens.css` are unchanged copies of the engine's `tokens.css`; update them by copying again, never by editing. [no sensor]
+- Interface colors, fonts, type, motion and the `phone-portrait` variant live in `shared/ui/brand/theme.css` (`@theme`); the button finishes live in `shared/ui/brand/button.css` (`button-brand`, `button-brand-quiet`). Spacing, state colors and a light theme are not defined yet: propose them in a story for Caio to approve, never invent them in a screen. [no sensor]
+- The brand beats any skill: a skill's palette, fonts, kit or list of "slop" never replaces these tokens. The uppercase eyebrow and the gradient rim and glow of the buttons are brand. [no sensor]
+- The logo is the approved image from `public/brand/`, never typed text; the horizontal logo is at least 446px wide. [no sensor]
+- Wallet, coins and logo sit straight on the page, without a background, plate or stage, and without red light or warm glow behind the wallet. [no sensor]
+- The reserved green is never a series or badge color, and red is never the only signal: a state carries an icon or a label. [no sensor]
+- Example panels show only Brazilian reais, in Portuguese. [no sensor]
+- No native select popup, no sidebar that scrolls with the content, no badge that wraps, and an empty field shows "—". [no sensor]
+- A screen is checked at 1287×728, scrolled too, before Caio sees it. [no sensor]
+
 ## Commands
 
 ```text
