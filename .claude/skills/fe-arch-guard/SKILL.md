@@ -3,36 +3,38 @@ name: fe-arch-guard
 description: >
   Validates the cartera-frontend vertical-slice boundaries. Use when reviewing or
   creating frontend code, before committing, or when asked to check architecture,
-  dependencies, cycles, imports between features, RSC/'use client' placement, MobX
+  dependencies, imports between features, RSC/'use client' placement, MobX
   singletons, or leakage of Next/fetch/cookies into domain/application.
-  PT: "checa/valida a arquitetura do front", "tem ciclo?", "import entre features",
+  PT: "checa/valida a arquitetura do front", "import entre features",
   "vazou fetch/cookie no domínio?", "antes de commitar". EN: "check/validate frontend
-  architecture/boundaries/dependencies/cycles". Runs dependency-cruiser + ESLint
-  boundaries and interprets the violations.
+  architecture/boundaries/dependencies". Runs the lint (eslint-plugin-boundaries)
+  and interprets the violations.
 ---
 
 # fe-arch-guard
 
-Enforcement lives in CI (versioned), not in memory. This skill runs the checks and explains failures.
+Enforcement lives in the lint (versioned, run in CI), not in memory. This skill runs the check and explains failures.
 
-## Boundary rules (the wall)
-1. `features/<a>` ✗→ `features/<b>` internal paths. Allowed: `shared/*` and the other slice's `index.ts`.
-2. `domain/`, `application/` ✗→ `next/*`, `fetch`, `cookies`, `react`, `mobx`.
-3. `shared/*` ✗→ `features/*`. `shared/kernel` ✗→ anything (leaf).
-4. `infra/gateways/*` must `import 'server-only'`.
-5. No module-level store singleton (`export const x = new Store()`).
-6. `'use client'` only in `ui/`/`stores/` consumers; Server Actions only in `actions/` (`'use server'`).
-7. 1 file = 1 export; `no-explicit-any` in production (off for `*.spec.ts`).
+## The wall, enforced by `eslint-plugin-boundaries` inside `yarn lint` (`eslint.config.mjs`)
+1. `features/<a>` ✗→ `features/<b>` past its `index.ts` (a near name such as `features/<b>/indexes.ts` included). Allowed: `shared/*` and the other slice's `index.ts`.
+2. `features/*/domain/`, `features/*/application/` ✗→ `next`, `next/*`, `react`, `mobx` (so `cookies` from `next/headers` too).
+3. `shared/*` ✗→ `features/*`.
+
+## Checked in review, outside the lint
+4. `domain/`, `application/` never call `fetch`.
+5. `shared/kernel` ✗→ anything (leaf).
+6. `infra/gateways/*` must `import 'server-only'`.
+7. No module-level store singleton (`export const x = new Store()`).
+8. `'use client'` only in `ui/`/`stores/` consumers; Server Actions only in `actions/` (`'use server'`).
+9. 1 file = 1 export; no `any` in production code.
 
 ## How to check
 ```bash
-yarn dlx dependency-cruiser src --config .dependency-cruiser.js   # edges + cycles
-yarn lint                                                          # eslint boundaries + quality
+yarn lint   # ESLint (eslint-config-next + boundaries), then prettier --check
 ```
 
 ## Interpreting violations
-- `dependency-cruiser` cross-feature edge → wrong boundary: extract to `shared` or compose at the route.
-- cycle → two features need each other → same slice, or a shared concept both consume.
+- `boundaries/dependencies` from a feature to another feature → import its `index.ts`, compose at the route, or move the concept to `shared` when the 2nd consumer appears.
+- `boundaries/dependencies` from `shared` to a feature → the concept belongs in `shared`, or the composition belongs in `app/`.
+- `boundaries/dependencies` from `domain`/`application` to `next`, `react` or `mobx` → move that code to `infra/`, `actions/`, `ui/` or `stores/`, behind a port when the use case needs it.
 - `server-only` import error in a client path → data-access leaked into the client; move it to `infra/gateways`.
-
-> TODO: ship `.dependency-cruiser.js` + `eslint-plugin-boundaries` config to the repo so this runs in CI.
