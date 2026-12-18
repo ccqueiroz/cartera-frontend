@@ -8,12 +8,12 @@ Principle: **Server owns data. MobX owns interaction. Next owns cache.**
 
 | Layer                    | Technology                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
-| Runtime and language     | Node 20, TypeScript 5 `strict`, alias `@/` for the repository root                         |
+| Runtime and language     | Node 26, TypeScript 5 `strict`, alias `@/` for the repository root                         |
 | Framework                | Next 16 (App Router, RSC first, Server Actions, `typedRoutes`), React 19.2                 |
 | Client state and forms   | MobX 7 with `mobx-react-lite` 5 (client only), React Hook Form                             |
 | Contracts and validation | Zod 4: one schema per contract, used at the boundary and on backend responses              |
 | Styling                  | Tailwind 4 through PostCSS                                                                 |
-| Tests, stories, lint     | Jest 29 through `next/jest`, Storybook 10 through `@storybook/nextjs-vite`, ESLint 9, Prettier 3 |
+| Tests, stories, lint     | Jest 29 through `next/jest`, Storybook 11 through `@storybook/nextjs-vite`, ESLint 9, Prettier 3 |
 
 `react-query` is the exception, only for client-heavy UX.
 
