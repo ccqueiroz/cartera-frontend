@@ -1,1 +1,10 @@
 @import 'tailwindcss';
+@import '../shared/ui/brand/carteira-tokens.css';
+@import '../shared/ui/brand/brasao-tokens.css';
+@import '../shared/ui/brand/cenas-tokens.css';
+@import '../shared/ui/brand/moedas-tokens.css';
+@import '../shared/ui/brand/theme.css';
+@import '../shared/ui/brand/button.css';
+
+/* The installed skills ship hundreds of HTML and JS files that would add utilities to the site's CSS. */
+@source not '../.claude';
