@@ -1,6 +1,8 @@
 /* Button finishes from brand-cartera/layout/primeira-dobra-continua/previa.html (2026-11-19).
    The preview places buttons with position:absolute; here they sit in the flow, so the
-   consumer sets height and width, as each button in the preview does. */
+   consumer sets height and width, as each button in the preview does.
+   On phone-portrait the label is 12px, the icon 14px and the gap 8px (Caio, 2026-12-18): the
+   preview keeps 14/17/9 there, which crowds the round ends of its 88 to 152px buttons. */
 
 @layer components {
   .button-brand {
@@ -45,6 +47,11 @@
       inset 0 1px 3px #b5444424,
       inset 0 -1px 3px #0a0103,
       0 0 5px #b736361a;
+
+    @variant phone-portrait {
+      gap: 8px;
+      font-size: 12px;
+    }
   }
 
   .button-brand-quiet {
@@ -140,5 +147,10 @@
     stroke-width: 1.45;
     stroke-linecap: round;
     stroke-linejoin: round;
+
+    @variant phone-portrait {
+      width: 14px;
+      height: 14px;
+    }
   }
 }
