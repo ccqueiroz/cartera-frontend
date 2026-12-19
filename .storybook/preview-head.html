@@ -1,0 +1,8 @@
+<!--
+  Liquid Glass hoists a <style> with "@layer components" to the top of <head>, ahead of
+  globals.css, which would rank components below Tailwind's base and drop .button-brand.
+  React places a hoisted style after the last [data-precedence] node, so this one goes first.
+-->
+<style data-precedence="tailwind-layers">
+  @layer theme, base, components, utilities;
+</style>
