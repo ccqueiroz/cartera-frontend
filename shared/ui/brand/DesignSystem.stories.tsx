@@ -182,9 +182,6 @@ export const Buttons: Story = {
   ),
 };
 
-// Proposal awaiting Caio's approval: values stay here, not in theme.css, because
-// --spacing-* and --radius-* in @theme would override the Tailwind defaults that
-// the stories above use.
 const spacingSteps = [
   [1, 'exato', 'folga do foco nos botões'],
   [2, 'exato', 'entre os botões do menu; ícone e rótulo do botão (9)'],
@@ -197,7 +194,7 @@ const spacingSteps = [
   [
     5,
     'exato',
-    'sobretítulo e título; no celular, margem lateral e parágrafo ao botão',
+    'sobretítulo e título; no celular, px-gutter-compact e parágrafo ao botão',
   ],
   [6, 'exato', 'teto do respiro da carteira no celular'],
   [
@@ -206,7 +203,7 @@ const spacingSteps = [
     'topo da marca no desktop; fundo do palco no celular',
   ],
   [10, 'arredondado de 38', 'parágrafo e botão Começar no desktop'],
-  [13, 'exato', 'margem lateral da página no desktop'],
+  [13, 'exato', 'margem lateral da página no desktop: px-gutter'],
   [16, 'arredondado de 67', 'fim do cabeçalho e sobretítulo no desktop'],
   [20, 'exato', 'carteira e borda direita; título e carteira (82)'],
 ] as const;
@@ -242,26 +239,28 @@ const phoneButtons = [
     'Início',
     'button-brand button-brand-quiet',
     99,
+    99,
     'm2 9 8-7 8 7v8h-6v-5H8v5H2z',
   ],
   [
     'Como funciona',
     'button-brand button-brand-quiet',
     152,
+    152,
     'm2 6 8-4 8 4-8 5z M2 10l8 5 8-5 M2 14l8 5 8-5',
   ],
-  ['Entrar', 'button-brand', 88, 'M8 2h9v16H8 M1 10h10 M7 6l4 4-4 4'],
+  ['Entrar', 'button-brand', 88, 97, 'M8 2h9v16H8 M1 10h10 M7 6l4 4-4 4'],
 ] as const;
 
 function PhoneButtonRow({ compact }: { compact: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {phoneButtons.map(([label, className, width, iconPath]) => (
+      {phoneButtons.map(([label, className, previewWidth, width, iconPath]) => (
         <button
           key={label}
           type="button"
           className={`${className} h-[44px] ${compact ? 'gap-2 text-[12px]' : ''}`}
-          style={{ width }}
+          style={{ width: compact ? width : previewWidth }}
         >
           <svg
             viewBox="0 0 20 20"
@@ -279,8 +278,12 @@ function PhoneButtonRow({ compact }: { compact: boolean }) {
 
 const radii = [
   ['Pílula', 'rounded-full', 'medido: 100px nos quatro botões da prévia'],
-  ['Painel', '20px, degrau 5', 'proposto: painel e cartão'],
-  ['Campo', '12px, degrau 3', 'proposto: campo de texto e item de lista'],
+  ['Painel', 'rounded-panel, 20px', 'aprovado sem medida: painel e cartão'],
+  [
+    'Campo',
+    'rounded-field, 12px',
+    'aprovado sem medida: campo de texto e item de lista',
+  ],
 ] as const;
 
 function GapTable({
@@ -322,15 +325,16 @@ export const SpacingAndRadii: Story = {
   render: () => (
     <Sheet>
       <p className="mb-12 max-w-3xl text-lead text-ink-body">
-        Proposta para aprovar. A base é a de 4px que o Tailwind já usa
+        Aprovado pelo Caio em 18/12. A base é a de 4px que o Tailwind já usa
         (--spacing): o degrau é o número da classe, como p-5, gap-5 e mt-5. A
-        primeira dobra continua com os valores dela; a escala vale para as telas
-        novas.
+        margem da página é px-gutter (52px) e, no celular, px-gutter-compact
+        (20px). A primeira dobra continua com os valores dela; a escala vale
+        para as telas novas.
       </p>
 
       <section className="mb-12">
         <h2 className="mb-4 text-eyebrow text-metal">
-          ESCALA PROPOSTA · 11 DEGRAUS DE 4PX
+          ESCALA · 11 DEGRAUS DE 4PX
         </h2>
         <ul className="max-w-5xl">
           {spacingSteps.map(([step, origin, uses]) => (
@@ -368,7 +372,7 @@ export const SpacingAndRadii: Story = {
 
       <section className="mb-12">
         <h2 className="mb-4 text-eyebrow text-metal">
-          BOTÕES NO CELULAR · LARGURA E ALTURA DA PRÉVIA
+          BOTÕES NO CELULAR · ALTURA DA PRÉVIA
         </h2>
         <p className="mb-2 text-sm text-ink-body">
           Antes, como na prévia: texto 14px, ícone 17px, espaço 9px · respiro
@@ -377,7 +381,8 @@ export const SpacingAndRadii: Story = {
         <PhoneButtonRow compact={false} />
         <p className="mt-6 mb-2 text-sm text-ink-body">
           Aplicado no celular em pé (button.css): texto 12px, ícone 14px, espaço
-          8px (degrau 2) · respiro lateral 23,1 · 21,3 · 15,7px (desktop: 24,1 ·
+          8px (degrau 2); respiro lateral mínimo de 20px (degrau 5), que leva o
+          Entrar a 97px · respiro lateral 23,1 · 21,3 · 20,2px (desktop: 24,1 ·
           21 · 36,3px)
         </p>
         <PhoneButtonRow compact />
@@ -388,9 +393,9 @@ export const SpacingAndRadii: Story = {
           RAIOS · SÓ A PÍLULA É MEDIDA
         </h2>
         <div className="flex flex-wrap items-start gap-12">
-          <div className="w-[360px] rounded-[20px] bg-panel p-6">
+          <div className="w-[360px] rounded-panel bg-panel p-6">
             <p className="text-eyebrow text-metal">PAINEL · 20PX</p>
-            <div className="mt-4 flex h-[46px] items-center rounded-[12px] border border-ink/10 px-4 text-ink-body">
+            <div className="mt-4 flex h-[46px] items-center rounded-field border border-ink/10 px-4 text-ink-body">
               —
             </div>
             <p className="mt-2 text-xs text-ink-body">Campo · 12px</p>
@@ -416,8 +421,8 @@ export const SpacingAndRadii: Story = {
               </li>
             ))}
             <li className="pt-4 text-ink-body">
-              Só o raio está em proposta: a cor, a borda e o tamanho das peças
-              são da amostra.
+              Só o raio está aprovado: a cor, a borda e o tamanho das peças são
+              da amostra.
             </li>
           </ul>
         </div>

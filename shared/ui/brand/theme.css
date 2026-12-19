@@ -56,6 +56,14 @@
   --text-cta--letter-spacing: 1.65px;
   --text-cta--font-weight: 500;
 
+  --spacing-gutter: 52px;
+  --spacing-gutter-compact: 20px;
+
+  /* The preview's only radius is the button pill (rounded-full); panel and field were
+     approved by Caio on 2026-12-18 without a measure. */
+  --radius-panel: 20px;
+  --radius-field: 12px;
+
   --ease-sweep: cubic-bezier(0.35, 0, 0.3, 1);
 
   --color-wallet-leather-p02: var(--cartera-wallet-leather-p02);
