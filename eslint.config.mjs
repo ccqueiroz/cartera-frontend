@@ -63,6 +63,7 @@ const eslintConfig = defineConfig([
     'coverage/**',
     'storybook-static/**',
     'next-env.d.ts',
+    '.claude/skills/**',
   ]),
 ]);
 
