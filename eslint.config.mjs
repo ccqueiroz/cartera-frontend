@@ -64,6 +64,9 @@ const eslintConfig = defineConfig([
     'storybook-static/**',
     'next-env.d.ts',
     '.claude/skills/**',
+    // Copied verbatim from liquidglass.onemorethink.dev, updated by copying again.
+    'shared/ui/liquid-glass/**/*',
+    '!shared/ui/liquid-glass/*.stories.tsx',
   ]),
 ]);
 
