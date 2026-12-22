@@ -16,6 +16,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   typedRoutes: true,
+  devIndicators: false,
   experimental: {
     // Installing or upgrading packages needs Caio's ok, so next dev must not
     // write upgrade instructions for agents into AGENTS.md.
