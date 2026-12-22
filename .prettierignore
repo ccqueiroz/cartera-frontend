@@ -1,3 +1,5 @@
 *.md
 .claude/skills/
 shared/ui/brand/*-tokens.css
+shared/ui/liquid-glass/*
+!shared/ui/liquid-glass/*.stories.tsx
