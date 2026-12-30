@@ -51,6 +51,7 @@ None - a tela não chama o backend nem outro serviço; o envio é simulado no na
 - Q1: "não, quero apenas tela. Não faça a conexão com o backend. O que pode fazer é entender como tá "POST /api/auth/session" e ver quais são os erros disparados. MAs o intuito por hora, é só tela." - Assumptions Q1, Out of Scope, LOGIN-06, LOGIN-07, LOGIN-08
 - Q2, os links já apontam para os endereços finais, mesmo dando 404: "aceito o recomendado" - Assumptions Q2, LOGIN-12
 - Erros, depois de ver a tela: "as validações abaixo do input devem ser so de email mal formatado ou faltando senha ou fora da validação da senha (ainda vai existir as regras). validações vinda de requisição, serão exibidas por toasts (ainda acontecerá)" - LOGIN-06, Out of Scope
+- Aviso de "Login confirmado" ao leitor de tela, que com animação ligada muda enquanto a onda esconde o botão e pode se perder; limite conhecido, sem teste em leitor real: "por hora deixe assim." - LOGIN-08
 - Visual final do cartão, depois dos ajustes no Storybook: "perfeito" - LOGIN-01, Differences from the source
 
 ## User Stories
@@ -110,6 +111,8 @@ O 401 cobre três casos diferentes: a futura integração escolhe a mensagem do 
 - Há 15px a mais entre a linha "Continuar conectado" e o botão "ENTRAR". user: "aplique mais 20px vertical", "reduza pra 15px o espaçamento"
 - O fundo, a logo, o cartão e a carteira ficam em um layout, que criar conta e recuperar senha também usarão; cada página traz o título, o formulário e os links. user: "O mesmo layout da pagina será usada para login, criar conta e recuperar senha, o que vai diferir é apenas o formulario e os links."
 - Na Home, "Entrar" e "COMEÇAR" levam para `/login`. user: "coloque pra navegar pra "/login"", "botão começar tambem deve ser redirecionado pra "/login""
+- Detalhes que vêm dos componentes do Liquid Glass: campo com erro com anel de 2px por fora, em vez de linha de 1px; depois do envio vazio, o e-mail recebe o foco sem nenhum destaque; botão com círculo de carregamento em "ENTRANDO" e ✓ em "LOGIN CONFIRMADO", com o texto cerca de 9px à esquerda do centro; campo de 46px, em vez de 44px; olho menor e mais escuro; 12px entre o switch e "Continuar conectado", em vez de 8px; e-mail digitado branco e mais grosso. user: "Diferenças que recomendo aceitar - aceito todas"
+- As mensagens de erro ficam 2px mais baixas que no modelo: com a posição exata, o texto quase encosta no anel do campo com erro. user: "2px aprovado"
 - As capturas continuam valendo para todo o resto.
 
 ## Sources
@@ -128,4 +131,37 @@ O 401 cobre três casos diferentes: a futura integração escolhe a mensagem do 
 ## Gate
 
 **Run unit**: `npm test -- --verbose features/auth`
+**Run e2e**: `npm run e2e`
 **Build**: `npm run build; npm run typecheck; npm run lint; npm test -- --ci`
+
+## Checks
+
+**C1** - estado inicial em 1287×728 igual à captura (LOGIN-01)
+Proof: browser captures/login-inicial-desktop.running.png
+
+**C2** - estado inicial em 390×844 igual à captura (LOGIN-01)
+Proof: browser captures/login-inicial-mobile.running.png
+
+**C3** - envio vazio em 1287×728 igual à captura (LOGIN-02)
+Proof: browser captures/login-campos-invalidos-desktop.running.png
+
+**C4** - envio vazio em 390×844 igual à captura (LOGIN-02)
+Proof: browser captures/login-campos-invalidos-mobile.running.png
+
+**C5** - envio em curso em 1287×728 igual à captura (LOGIN-07)
+Proof: browser captures/login-enviando-desktop.running.png
+
+**C6** - envio em curso em 390×844 igual à captura (LOGIN-07)
+Proof: browser captures/login-enviando-mobile.running.png
+
+**C7** - login aceito em 1287×728 igual à captura (LOGIN-08)
+Proof: browser captures/login-confirmado-desktop.running.png
+
+**C8** - login aceito em 390×844 igual à captura (LOGIN-08)
+Proof: browser captures/login-confirmado-mobile.running.png
+
+## Handoff
+
+**Settled mid-build:** o Caio liberou esta rodada do e2e pelo agente: "pode criar o e2e, rodar e lançar a verificação". O `AGENTS.md` continua valendo para as próximas.
+**Dispatched:** Verifier e telas, rodada 1, no `6faa253`, com o e2e ainda sem commit
+**Walked:** abrir `/login`, sem conta nem dados. Fotos com `prefers-reduced-motion: reduce`, em janelas de 1287×728 e 390×844, escala 1x. Inicial: esperar a página assentar, cerca de 1 s. Campos inválidos: usar "ENTRAR" com os dois campos vazios. Enviando: preencher `caio@exemplo.com` e uma senha qualquer, usar "ENTRAR" e fotografar cerca de 200 ms depois, porque o envio simulado dura 900 ms. Confirmado: esperar mais 1,2 s.

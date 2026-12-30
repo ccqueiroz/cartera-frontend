@@ -314,7 +314,7 @@
 .error {
   display: flex;
   gap: 4px;
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 13px;
   line-height: 18px;
   color: var(--color-rose);
