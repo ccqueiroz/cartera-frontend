@@ -9,12 +9,17 @@ export type DrawAmbient = (
   spanY: number,
 ) => void;
 
-export function createAmbient(canvas: HTMLCanvasElement): DrawAmbient | null {
+/** `readable` keeps the last drawing, so glass over the canvas can read it on any frame. */
+export function createAmbient(
+  canvas: HTMLCanvasElement,
+  readable = false,
+): DrawAmbient | null {
   const context = canvas.getContext('webgl', {
     alpha: false,
     antialias: false,
     depth: false,
     stencil: false,
+    preserveDrawingBuffer: readable,
     powerPreference: 'low-power',
   });
   if (!context) return null;

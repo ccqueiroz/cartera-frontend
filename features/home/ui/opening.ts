@@ -1,4 +1,4 @@
-import { createAmbient, type DrawAmbient } from './ambient';
+import { createAmbient, type DrawAmbient } from '@/shared/ui/ambient/ambient';
 
 // Ported from brand-cartera/layout/primeira-dobra-continua/abertura.js. The wallet video is the
 // clock: the header, the text and the ribbon are painted from its current time.
