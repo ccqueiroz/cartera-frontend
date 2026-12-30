@@ -6,21 +6,7 @@
 
 @layer components {
   .button-brand {
-    --rim: conic-gradient(
-      from -90deg,
-      #702124 0deg,
-      #ac393b 35deg,
-      #e55050 56deg,
-      #f48178 83deg,
-      #db5350 120deg,
-      #9d3235 153deg,
-      #711f24 188deg,
-      #913135 225deg,
-      #c05252 255deg,
-      #de7069 279deg,
-      #ad4042 313deg,
-      #702124 360deg
-    );
+    --rim: var(--rim-red);
     --glass: linear-gradient(
       174deg,
       #4e0e14 0%,
@@ -55,21 +41,7 @@
   }
 
   .button-brand-quiet {
-    --rim: conic-gradient(
-      from -90deg,
-      #3b2b2e,
-      #74504f 38deg,
-      #98706d 63deg,
-      #bd8e85 87deg,
-      #805c5c 124deg,
-      #533c3f 159deg,
-      #352a2c 192deg,
-      #4e3b3e 223deg,
-      #755352 256deg,
-      #986d66 280deg,
-      #624544 317deg,
-      #3b2b2e
-    );
+    --rim: var(--rim-quiet);
     --glass: linear-gradient(
       172deg,
       #201b1c,
@@ -89,17 +61,7 @@
     padding: 1px;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(
-        111deg,
-        transparent 36%,
-        #ff68671f 40%,
-        #ff8c837d 46%,
-        #ffc1afdf 50%,
-        #ff8e8494 55%,
-        #de4e4e24 60%,
-        transparent 66%
-      )
-      140% 0 / 330% 100% no-repeat;
+    background: var(--rim-sweep) 140% 0 / 330% 100% no-repeat;
     mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -151,6 +113,78 @@
     @variant phone-portrait {
       width: 14px;
       height: 14px;
+    }
+  }
+}
+
+/* The brand's rim over the kit's GlassActionButton, 48px tall: ::before rings the body, ::after the
+   droplet. The glass is on a canvas and says in --droplet how far the droplet is out (glass-layer.tsx):
+   at 1 the body ends 60px short. Below 0.8 the two still touch, and one ring goes round both. */
+@layer components {
+  .glass-action-rim {
+    --apart: clamp(0, (var(--droplet, 0) - 0.8) * 1000, 1);
+  }
+
+  /* Until the glass draws, the plain button is cut into the same body and droplet. */
+  .glass-action-rim[data-state='idle']:not([data-glass-ready]) {
+    --droplet: 1;
+  }
+  .glass-action-rim[data-state='idle']:not([data-glass-ready], :focus-visible) {
+    mask:
+      linear-gradient(#000 0 0) 24px 0 / calc(100% - 108px) 100% no-repeat,
+      radial-gradient(circle closest-side, #000 98%, transparent) 0 0 / 48px
+        48px no-repeat,
+      radial-gradient(circle closest-side, #000 98%, transparent)
+        calc(100% - 60px) 0 / 48px 48px no-repeat,
+      radial-gradient(circle closest-side, #000 98%, transparent) 100% 0 / 48px
+        48px no-repeat;
+  }
+
+  .glass-action-rim::before,
+  .glass-action-rim::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding: 1px;
+    border-radius: 100px;
+    pointer-events: none;
+    background:
+      var(--rim-sweep) 140% 0 / 330% 100% no-repeat,
+      var(--rim-red);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  .glass-action-rim::before {
+    right: calc(60px * var(--droplet, 0) * var(--apart));
+  }
+
+  .glass-action-rim::after {
+    left: auto;
+    width: 48px;
+    opacity: var(--apart);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .glass-action-rim[data-state='idle']:hover::before,
+    .glass-action-rim[data-state='idle']:hover::after {
+      animation: glass-action-sweep 1.05s var(--ease-sweep);
+    }
+  }
+
+  @keyframes glass-action-sweep {
+    from {
+      background-position:
+        120% 0,
+        0 0;
+    }
+    to {
+      background-position:
+        -20% 0,
+        0 0;
     }
   }
 }

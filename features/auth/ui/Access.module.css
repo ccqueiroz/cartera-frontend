@@ -1,0 +1,435 @@
+/* Geometry of brand-cartera/layout/acesso-fluxo/acesso.css. These measures belong to the access
+   screen only and stay off the spacing scale. */
+
+:root:has(.screen) {
+  background: var(--color-page);
+}
+
+.screen ::selection {
+  background: #702124;
+  color: var(--color-ink);
+}
+
+.screen {
+  --card-width: 446px;
+  /* Beside the card there is only half the window minus half the card, and the brand name on the leather sits within 48 mm of the wallet's right edge: this division keeps the name out from under the card. */
+  --mm: min((50vw - var(--card-width) / 2 - 24px) / 48, 0.6svh, 4.4px);
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  justify-items: center;
+  min-height: 100svh;
+  padding: 24px 16px 0;
+  isolation: isolate;
+  overflow-x: clip;
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: normal;
+}
+
+.flow {
+  position: fixed;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  width: max(100%, 500px);
+  aspect-ratio: 1287 / 728;
+  pointer-events: none;
+  container-type: size;
+}
+.flow > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, #000 30%);
+}
+.still {
+  --field-width: min(100cqw, 100cqh * 1287 / 728);
+  --field-height: min(100cqh, 100cqw * 728 / 1287);
+  top: auto;
+  height: var(--field-height);
+  display: grid;
+  grid-template-columns: 1fr var(--field-width) 1fr;
+  background: var(--color-page) url('/brand/hero/ambiente.webp') center /
+    var(--field-width) var(--field-height) no-repeat;
+}
+.still::before,
+.still::after {
+  content: '';
+  background-size: var(--field-width) var(--field-height);
+  background-repeat: repeat-x;
+}
+.still::before {
+  grid-column: 1;
+  margin-right: -1px;
+  background-image: url('/brand/hero/ambiente-esquerda.webp');
+  background-position: calc(100% + 1px) center;
+}
+.still::after {
+  grid-column: 3;
+  margin-left: -1px;
+  background-image: url('/brand/hero/ambiente-direita.webp');
+  background-position: -1px center;
+}
+
+.brand {
+  width: 204px;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wallet {
+  --pose: rotateZ(4deg) rotateX(15deg) rotateY(-1deg);
+  --toward-form: rotateZ(1deg) rotateX(7deg) rotateY(-22deg);
+  --away-from-form: rotateZ(3deg) rotateX(9deg) rotateY(27deg);
+  position: fixed;
+  right: calc(20px - 15 * var(--mm));
+  bottom: calc(12px - 5 * var(--mm));
+  width: calc(170.8 * var(--mm));
+  height: calc(113.85 * var(--mm));
+  perspective: calc(520 * var(--mm));
+  pointer-events: none;
+}
+/* No opacity, filter, mask, clip or overflow here: any of them flattens the 3D. */
+.walletBody {
+  position: absolute;
+  left: calc(50% - 66.67 * var(--mm));
+  top: calc(50% - 48.34 * var(--mm));
+  width: calc(134.8 * var(--mm));
+  height: calc(95 * var(--mm));
+  transform-style: preserve-3d;
+  transform: var(--pose);
+}
+/* The slices give the 10 mm body its two leaves and the round leather spine, official measures. */
+.wallet i {
+  position: absolute;
+  inset: 0 0 0 calc((5 - sqrt(25 - pow(var(--depth) - 5, 2))) * var(--mm));
+  border-radius: calc(4.4 * var(--mm)) calc(6.8 * var(--mm))
+    calc(6.1 * var(--mm)) calc(3.9 * var(--mm));
+  transform: translateZ(calc(var(--depth) * -1 * var(--mm)));
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #363636, #222322 min(100%, var(--depth) * 16%))
+      calc(7 * var(--mm)),
+    var(--edge, #0f0e0e) 0
+  );
+}
+.wallet i:nth-child(-n + 2) {
+  --edge: #222322;
+}
+.wallet i:nth-child(n + 9) {
+  --edge: #333331;
+}
+.wallet img {
+  max-width: none;
+  position: absolute;
+  left: calc(-13.3 * var(--mm));
+  top: calc(-6.35 * var(--mm));
+  width: calc(161.37 * var(--mm));
+  height: calc(107.47 * var(--mm));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walletBody {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: wallet-arrive 1.2s 0.35s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+  /* :where() keeps the focus poses weaker than the confirmed one. */
+  .screen:where(:has(.control input:focus)) .wallet {
+    --pose: var(--toward-form);
+  }
+  .screen:where(:has(input[autocomplete$='password']:focus, .reveal:focus))
+    .wallet {
+    --pose: var(--away-from-form);
+  }
+  .screen:has([data-phase='confirmed']) .wallet {
+    --pose: rotateZ(0deg) rotateX(0deg) rotateY(0deg);
+  }
+}
+@keyframes wallet-arrive {
+  from {
+    transform: rotateZ(3deg) rotateX(9deg) rotateY(35deg);
+  }
+}
+
+.card {
+  --inset: 16px;
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  width: min(100%, var(--card-width));
+  margin: 20px 0;
+  padding: 24px var(--inset) 16px;
+  animation: card-arrive 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.tagline {
+  /* Reaches the card's top edge, over its 24px of padding. */
+  margin: -24px calc(-1 * var(--inset)) 16px;
+  padding: 24px 16px 17px;
+  border-radius: calc(var(--radius-panel) - 1px) calc(var(--radius-panel) - 1px)
+    0 0;
+  /* Near black over the glass, with only a hint of wine to the right, and a metallic wine line below. */
+  background:
+    linear-gradient(
+        90deg,
+        #4e0e14,
+        #913135 22%,
+        #5a1519 45%,
+        #ad4042 72%,
+        #4e0e14
+      )
+      bottom / 100% 1px no-repeat,
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--color-page) 70%, transparent) 15%,
+      #1c0508d9
+    );
+  text-align: center;
+  font: 500 28px/34px var(--font-display);
+  letter-spacing: -0.035em;
+}
+.tagline em {
+  display: block;
+  font-style: normal;
+  color: var(--color-rose);
+}
+.card h1 {
+  margin: 0 0 12px;
+  font: 500 20px/26px var(--font-display);
+  letter-spacing: -0.02em;
+}
+/* The error line always has its place: the card never grows, so centring never moves a field. */
+.field {
+  min-width: 0;
+  min-height: 96px;
+}
+.field > label {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 14px/20px var(--font-body);
+  color: var(--color-ink-body);
+}
+.control {
+  display: flex;
+  width: 100%;
+}
+.control input {
+  caret-color: #de7069;
+}
+.control:has(input[aria-invalid='true']) {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 1px;
+}
+/* The browser paints a saved login with its own colour: clipped to the text, the glass stays. */
+.control input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-ink);
+  background-clip: text;
+}
+.reveal {
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  margin: -4px 0 27px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-ink-body);
+}
+.keep,
+.options a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+/* The kit's label follows the system's theme; this page is always dark. */
+.keep label {
+  min-height: inherit;
+  justify-content: center;
+}
+.keep > div {
+  min-height: inherit;
+}
+.keep label span {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--color-ink-body);
+}
+
+:is(.options, .links) a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #c9bdb759;
+}
+.links {
+  display: grid;
+  justify-items: center;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-ink-body);
+}
+.links a {
+  padding: 5px 0;
+}
+.links a:first-child {
+  text-decoration-line: none;
+}
+.links a:first-child b {
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: #c9bdb759;
+}
+
+.error {
+  display: flex;
+  gap: 4px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-rose);
+}
+.error svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+}
+
+.submit {
+  width: 100%;
+  justify-content: center;
+  font: 500 13px var(--font-display);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.controls,
+.links {
+  transition: opacity 0.2s;
+}
+.screen:has([data-phase='sending']) :is(.controls, .links) {
+  opacity: 0.45;
+}
+.screen :is(a, button):focus-visible {
+  outline: 2px solid var(--color-metal);
+  outline-offset: 4px;
+}
+/* Sent with Enter, the focus moves to the button: no ring while it cannot be pressed. */
+.screen .submit:not([data-state='idle']) {
+  outline: none;
+}
+.screen .reveal:focus-visible {
+  outline-offset: -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .reveal:hover {
+    color: var(--color-ink);
+  }
+  :is(.options, .links) a:hover {
+    color: var(--color-ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (min-width: 600px) {
+  .flow {
+    height: 100svh;
+  }
+  .flow canvas {
+    mask-image: none;
+  }
+  .brand {
+    width: 446px;
+  }
+  .card {
+    --inset: 32px;
+  }
+  .options {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .wallet {
+    display: none;
+  }
+}
+
+@media (min-width: 1025px) {
+  .screen {
+    --mm: clamp(2.6px, min(0.28vw, 0.5svh), 4.4px);
+    /* At rest the tilted wallet covers 142 mm, so the 60 px gap is the one the eye sees. */
+    grid-template-columns: minmax(0, var(--card-width)) calc(142 * var(--mm));
+    justify-content: center;
+    column-gap: 60px;
+    padding: 24px 52px 0;
+  }
+  .brand {
+    justify-self: start;
+  }
+  .wallet {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 2;
+    align-self: center;
+  }
+}
+
+@media (pointer: coarse) {
+  .keep,
+  .options a {
+    min-height: 44px;
+  }
+  .options {
+    margin: -10px 0 21px;
+  }
+  .links {
+    margin-top: 0;
+  }
+  .links a {
+    padding: 12px 0;
+  }
+  .card {
+    padding-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .screen *,
+  .screen *::before,
+  .screen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

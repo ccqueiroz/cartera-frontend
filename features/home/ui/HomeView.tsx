@@ -116,7 +116,11 @@ export function HomeView() {
                 Como funciona
               </NavLabel>
             </BrandGlassButton>
-            <BrandGlassButton tone="red" className={styles.signIn}>
+            <BrandGlassButton
+              tone="red"
+              href="/login"
+              className={styles.signIn}
+            >
               <NavLabel iconPath="M8 2h9v16H8 M1 10h10 M7 6l4 4-4 4">
                 Entrar
               </NavLabel>
@@ -147,7 +151,7 @@ export function HomeView() {
             Cartera ajuda você a entender seu dinheiro <br />
             para decidir com mais clareza.
           </p>
-          <BrandGlassButton tone="red" className={styles.start}>
+          <BrandGlassButton tone="red" href="/login" className={styles.start}>
             <span className="relative font-display text-cta leading-[normal] text-ink-button">
               COMEÇAR
             </span>

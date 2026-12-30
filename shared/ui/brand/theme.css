@@ -18,6 +18,50 @@
   font-display: swap;
 }
 
+/* The metallic rims of the buttons and the access card, and the gleam that runs along a rim. */
+:root {
+  --rim-sweep: linear-gradient(
+    111deg,
+    transparent 36%,
+    #ff68671f 40%,
+    #ff8c837d 46%,
+    #ffc1afdf 50%,
+    #ff8e8494 55%,
+    #de4e4e24 60%,
+    transparent 66%
+  );
+  --rim-red: conic-gradient(
+    from -90deg,
+    #702124 0deg,
+    #ac393b 35deg,
+    #e55050 56deg,
+    #f48178 83deg,
+    #db5350 120deg,
+    #9d3235 153deg,
+    #711f24 188deg,
+    #913135 225deg,
+    #c05252 255deg,
+    #de7069 279deg,
+    #ad4042 313deg,
+    #702124 360deg
+  );
+  --rim-quiet: conic-gradient(
+    from -90deg,
+    #3b2b2e,
+    #74504f 38deg,
+    #98706d 63deg,
+    #bd8e85 87deg,
+    #805c5c 124deg,
+    #533c3f 159deg,
+    #352a2c 192deg,
+    #4e3b3e 223deg,
+    #755352 256deg,
+    #986d66 280deg,
+    #624544 317deg,
+    #3b2b2e
+  );
+}
+
 @theme {
   --color-page: #050504;
   --color-panel: #0d0d0d;
